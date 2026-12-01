@@ -1,0 +1,46 @@
+\section{\( L_2 = \{\mathsf{a}^i\mathsf{b}^j \mid i + j \geq 3\} \)}
+\(
+M = \left(
+\{ q_0, q_1, q_2, q_3, p_0, p_1, p_2, p_3 \},
+\Sigma,
+\delta,
+q_0,
+\{q_3, p_3\}
+\right)
+\)
+
+\problemspacing
+\begin{tikzpicture}[ automaton ]
+
+	\node[state, initial] (q_0) {$q_0$};
+	\node[state] (q_1) [right=of q_0] {$q_1$};
+	\node[state] (q_2) [right=of q_1] {$q_2$};
+	\node[state, accepting] (q_3) [right=of q_2] {$q_3$};
+	\node[state] (p_0) [below=of q_0] {$p_0$};
+	\node[state] (p_1) [right=of p_0] {$p_1$};
+	\node[state] (p_2) [right=of p_1] {$p_2$};
+	\node[state, accepting] (p_3) [right=of p_2] {$p_3$};
+
+	\path[->]
+	(q_0)
+	edge node {a} (q_1)
+	edge node {$\varepsilon$} (p_0)
+	(q_1)
+	edge node {a} (q_2)
+	edge node {$\varepsilon$} (p_1)
+	(q_2)
+	edge node {a} (q_3)
+	edge node {$\varepsilon$} (p_2)
+	(q_3)
+	edge [loop right] node {a} ()
+	edge node {$\varepsilon$} (p_3)
+	(p_0)
+	edge node {b} (p_1)
+	(p_1)
+	edge node {b} (p_2)
+	(p_2)
+	edge node {b} (p_3)
+	(p_3)
+	edge [loop right] node {b} ();
+
+\end{tikzpicture}

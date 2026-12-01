@@ -1,0 +1,26 @@
+\section{\( L_{13} = \{w \in \Sigma ^ * \mid (\langle w\rangle_a - \langle w\rangle_b) \bmod 2 = 0\} \)}
+
+\problemspacing
+\(
+M = \left(
+\{ q_0, q_1 \},
+\Sigma,
+\delta,
+q_0,
+\{q_0\}
+\right)
+\)
+
+\problemspacing
+\begin{tikzpicture}[ automaton ]
+
+	\node[state, initial, accepting] (q_0) {$q_0$};
+	\node[state] (q_1) [right=of q_0] {$q_1$};
+
+	\path[->]
+	(q_0)
+	edge [bend left] node {a,b} (q_1)
+	(q_1)
+	edge [bend left] node {a,b} (q_0);
+
+\end{tikzpicture}

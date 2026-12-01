@@ -1,0 +1,66 @@
+\section{\( L_{10} = \{w \in \Sigma ^ * \mid \langle w\rangle_a \geq 2, \langle w\rangle_b \geq 3\} \)}
+% 状態 q_{i,j} : これまでに読んだ a の個数が i (2 以上は 2)、b の個数が j (3 以上は 3)
+\(
+M = \left(
+\{ q_{i,j} \mid 0 \leq i \leq 2, 0 \leq j \leq 3 \},
+\Sigma,
+\delta,
+q_{0,0},
+\{q_{2,3}\}
+\right)
+\)
+
+\problemspacing
+\begin{tikzpicture}[ automaton ]
+
+	\node[state, initial] (q_0_0) {$q_{0,0}$};
+	\node[state] (q_1_0) [right=of q_0_0] {$q_{1,0}$};
+	\node[state] (q_2_0) [right=of q_1_0] {$q_{2,0}$};
+	\node[state] (q_0_1) [below=of q_0_0] {$q_{0,1}$};
+	\node[state] (q_1_1) [right=of q_0_1] {$q_{1,1}$};
+	\node[state] (q_2_1) [right=of q_1_1] {$q_{2,1}$};
+	\node[state] (q_0_2) [below=of q_0_1] {$q_{0,2}$};
+	\node[state] (q_1_2) [right=of q_0_2] {$q_{1,2}$};
+	\node[state] (q_2_2) [right=of q_1_2] {$q_{2,2}$};
+	\node[state] (q_0_3) [below=of q_0_2] {$q_{0,3}$};
+	\node[state] (q_1_3) [right=of q_0_3] {$q_{1,3}$};
+	\node[state, accepting] (q_2_3) [right=of q_1_3] {$q_{2,3}$};
+
+	\path[->]
+	(q_0_0)
+	edge node {a} (q_1_0)
+	edge node {b} (q_0_1)
+	(q_1_0)
+	edge node {a} (q_2_0)
+	edge node {b} (q_1_1)
+	(q_2_0)
+	edge [loop right] node {a} ()
+	edge node {b} (q_2_1)
+	(q_0_1)
+	edge node {a} (q_1_1)
+	edge node {b} (q_0_2)
+	(q_1_1)
+	edge node {a} (q_2_1)
+	edge node {b} (q_1_2)
+	(q_2_1)
+	edge [loop right] node {a} ()
+	edge node {b} (q_2_2)
+	(q_0_2)
+	edge node {a} (q_1_2)
+	edge node {b} (q_0_3)
+	(q_1_2)
+	edge node {a} (q_2_2)
+	edge node {b} (q_1_3)
+	(q_2_2)
+	edge [loop right] node {a} ()
+	edge node {b} (q_2_3)
+	(q_0_3)
+	edge node {a} (q_1_3)
+	edge [loop below] node {b} ()
+	(q_1_3)
+	edge node {a} (q_2_3)
+	edge [loop below] node {b} ()
+	(q_2_3)
+	edge [loop right] node {a,b} ();
+
+\end{tikzpicture}

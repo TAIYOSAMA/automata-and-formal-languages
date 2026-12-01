@@ -1,0 +1,39 @@
+\section{\( L_4 = \{\mathsf{a}^i\mathsf{b}^j \mid i \bmod 3 = j \bmod 3\} \)}
+\(
+M = \left(
+\{ q_0, q_1, q_2, p_0, p_1, p_2 \},
+\Sigma,
+\delta,
+q_0,
+\{p_0\}
+\right)
+\)
+
+\problemspacing
+\begin{tikzpicture}[ automaton ]
+
+	\node[state, initial] (q_0) {$q_0$};
+	\node[state] (q_1) [right=of q_0] {$q_1$};
+	\node[state] (q_2) [right=of q_1] {$q_2$};
+	\node[state, accepting] (p_0) [below=of q_0] {$p_0$};
+	\node[state] (p_1) [right=of p_0] {$p_1$};
+	\node[state] (p_2) [right=of p_1] {$p_2$};
+
+	\path[->]
+	(q_0)
+	edge node {a} (q_1)
+	edge node {$\varepsilon$} (p_0)
+	(q_1)
+	edge node {a} (q_2)
+	edge node {$\varepsilon$} (p_1)
+	(q_2)
+	edge [bend right=45, swap] node {a} (q_0)
+	edge node {$\varepsilon$} (p_2)
+	(p_2)
+	edge node {b} (p_1)
+	(p_1)
+	edge node {b} (p_0)
+	(p_0)
+	edge [bend right=45, swap] node {b} (p_2);
+
+\end{tikzpicture}
