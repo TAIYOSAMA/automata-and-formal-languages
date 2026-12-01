@@ -6,8 +6,8 @@
 \nopagebreak
 
 \problemspacing
-\noindent
-\begin{tikzpicture}[ automaton ]
+{\centering
+\begin{tikzpicture}[ automaton, scale=1.5 ]
 
 	\node[state] (s) at (0, 0) {};
 	\node[state, accepting] (r_0) at (0, 3) {};
@@ -40,8 +40,15 @@
 	\draw[<-] (s.140) -- ++(140:0.9);
 
 	% 3 を読んだら t へ
-	\draw[->] (s) to [out=15, in=-40, looseness=1.3] node [pos=0.75, left] {3} (t);
-	\draw[->] (r_1) to [out=20, in=0, looseness=1.6] node [pos=0.3, right] {3} (t);
-	\draw[->] (r_2) to [out=160, in=180, looseness=1.6] node [pos=0.3, left] {3} (t);
+	\draw[->] (r_1) to [out=20, in=0, looseness=1.1] node [pos=0.3, right] {3} (t);
+	\draw[->] (r_2) to [out=160, in=180, looseness=1.1] node [pos=0.3, left] {3} (t);
+
+	% s -> t は三角形の辺と弧の上を通るので、白い縁取りで交差が分かるようにする（最後に描く）
+	\draw[->, preaction={draw=white, line width=4pt, -, shorten <=6pt, shorten >=6pt}] (s) to [out=15, in=-40, looseness=1.3] node [pos=0.75, left] {3} (t);
+
+	% 外側の曲線の制御点まで図の大きさに含まれないよう、実際に描かれる範囲を図の大きさにする
+	\pgfresetboundingbox
+	\useasboundingbox (-4.75, -3.05) rectangle (4.75, 6.45);
 
 \end{tikzpicture}
+\par}
