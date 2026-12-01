@@ -1,21 +1,11 @@
 \section{\( L_8 = \{w \in \Sigma ^ * \mid \langle w\rangle_a \geq 3\} \)}
-\(
-M = \left(
-\{ q_0, q_1, q_2, q_3 \},
-\Sigma,
-\delta,
-q_0,
-\{q_3\}
-\right)
-\)
-
 \problemspacing
 \begin{tikzpicture}[ automaton ]
 
-	\node[state, initial] (q_0) {$q_0$};
-	\node[state] (q_1) [right=of q_0] {$q_1$};
-	\node[state] (q_2) [right=of q_1] {$q_2$};
-	\node[state, accepting] (q_3) [right=of q_2] {$q_3$};
+	\node[state, initial] (q_0) {};
+	\node[state] (q_1) [right=of q_0] {};
+	\node[state] (q_2) [right=of q_1] {};
+	\node[state, accepting] (q_3) [right=of q_2] {};
 
 	\path[->]
 	(q_0)

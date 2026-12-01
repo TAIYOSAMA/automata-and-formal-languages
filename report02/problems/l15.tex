@@ -1,21 +1,11 @@
 % 問題用紙では 15 番の言語が L_{16} と表記されているため、それに合わせている
 \section{\( L_{16} = \{v\mathsf{a}c \mid c \in \Sigma, v \in \Sigma ^ *\} \)}
-\(
-M = \left(
-\{ q_0, q_1, q_2 \},
-\Sigma,
-\delta,
-q_0,
-\{q_2\}
-\right)
-\)
-
 \problemspacing
 \begin{tikzpicture}[ automaton ]
 
-	\node[state, initial] (q_0) {$q_0$};
-	\node[state] (q_1) [right=of q_0] {$q_1$};
-	\node[state, accepting] (q_2) [right=of q_1] {$q_2$};
+	\node[state, initial] (q_0) {};
+	\node[state] (q_1) [right=of q_0] {};
+	\node[state, accepting] (q_2) [right=of q_1] {};
 
 	\path[->]
 	(q_0)

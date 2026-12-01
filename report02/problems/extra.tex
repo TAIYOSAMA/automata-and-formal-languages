@@ -6,25 +6,15 @@
 \Sigma = \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}
 \)
 
-\(
-M = \left(
-\{ s, r_0, r_1, r_2, t \},
-\Sigma,
-\delta,
-s,
-\{r_0, t\}
-\right)
-\)
-
 \problemspacing
 \noindent
 \begin{tikzpicture}[ automaton ]
 
-	\node[state] (s) at (0, 0) {$s$};
-	\node[state, accepting] (r_0) at (0, 3) {$r_0$};
-	\node[state] (r_1) at (2.8, -1.6) {$r_1$};
-	\node[state] (r_2) at (-2.8, -1.6) {$r_2$};
-	\node[state, accepting] (t) at (0, 5.4) {$t$};
+	\node[state] (s) at (0, 0) {};
+	\node[state, accepting] (r_0) at (0, 3) {};
+	\node[state] (r_1) at (2.8, -1.6) {};
+	\node[state] (r_2) at (-2.8, -1.6) {};
+	\node[state, accepting] (t) at (0, 5.4) {};
 
 	\path[->]
 	(s)

@@ -1,20 +1,10 @@
 \section{\( L_7 = \{w \in \Sigma ^ * \mid \langle w\rangle_a \bmod 3 = 1\} \)}
-\(
-M = \left(
-\{ q_0, q_1, q_2 \},
-\Sigma,
-\delta,
-q_0,
-\{q_1\}
-\right)
-\)
-
 \problemspacing
 \begin{tikzpicture}[ automaton ]
 
-	\node[state, initial] (q_0) {$q_0$};
-	\node[state, accepting] (q_1) [right=of q_0] {$q_1$};
-	\node[state] (q_2) [right=of q_1] {$q_2$};
+	\node[state, initial] (q_0) {};
+	\node[state, accepting] (q_1) [right=of q_0] {};
+	\node[state] (q_2) [right=of q_1] {};
 
 	\path[->]
 	(q_0)
